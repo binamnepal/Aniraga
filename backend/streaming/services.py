@@ -18,13 +18,13 @@ class ProviderError(APIException):
     default_code = "provider_error"
 
 
-# Order = which source we try first. MKissa can be slow (captcha retries) so it goes last.
+# Order = which source we try first. MKissa can be slow (captcha retries) and ReAnime is
+# currently failing, so they go last.
 # AnimeOnsen only serves DASH, which the web player does not play, so it is left out.
 PROVIDERS = {
-    "reanime": "ReAnime",
+    "anikoto": "AniKoto",
     "anizone": "AniZone",
     "aniwaves": "AniWaves",
-    "anikoto": "AniKoto",
     "animedunya": "AnimeDunya",
     "anineko": "AniNeko",
     "animegg": "AnimeGG",
@@ -34,6 +34,7 @@ PROVIDERS = {
     "kaa": "KickAssAnime",
     "animenosub": "AnimeNoSub",
     "mkissa": "MKissa",
+    "reanime": "ReAnime",  # currently failing (502), so it goes last
 }
 META_KEYS = {"page", "type", "mappings", "_unknownProviders"}
 
