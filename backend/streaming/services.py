@@ -40,6 +40,9 @@ META_KEYS = {"page", "type", "mappings", "_unknownProviders"}
 
 # Statuses a sleeping free-tier service answers with while it wakes up.
 _WAKING = (502, 503, 504)
+# 429 = rate limited: back off and retry, honouring Retry-After when the server sends it.
+_RATE_LIMITED = 429
+_MAX_RETRY_AFTER = 10
 # Pauses between retries (seconds). Total ~58s, enough for a Render cold start (~30-50s).
 _RETRY_DELAYS = (3, 5, 8, 10, 12, 20)
 # Never keep retrying longer than this, whatever the per-request timeout is.
@@ -65,14 +68,25 @@ def _get(path, timeout):
         # A sleeping free-tier service answers 502/503/504 (or times out) while it wakes up:
         # wait and retry instead of failing on the first try.
         waking = last_error is not None or res.status_code in _WAKING
-        if waking and attempt < len(_RETRY_DELAYS):
+        limited = res is not None and res.status_code == _RATE_LIMITED
+        if (waking or limited) and attempt < len(_RETRY_DELAYS):
             delay = _RETRY_DELAYS[attempt]
+            if limited:
+                try:
+                    delay = max(delay, min(float(res.headers.get("Retry-After", 0)), _MAX_RETRY_AFTER))
+                except ValueError:
+                    pass
             if time.monotonic() + delay < deadline:
                 time.sleep(delay)
                 continue
         break
     if res is None:
         raise ProviderError("The streaming API is not reachable. It may still be waking up, please try again in a moment.")
+    if res.status_code == _RATE_LIMITED:
+        raise ProviderError(
+            "The streaming API is rate limiting requests right now (HTTP 429). "
+            "Wait a minute and try again. If it keeps happening, the host in front of the Node service is limiting you."
+        )
     try:
         data = res.json()
     except ValueError:
