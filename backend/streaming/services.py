@@ -84,8 +84,8 @@ def _get(path, timeout):
         raise ProviderError("The streaming API is not reachable. It may still be waking up, please try again in a moment.")
     if res.status_code == _RATE_LIMITED:
         raise ProviderError(
-            "The streaming API is rate limiting requests right now (HTTP 429). "
-            "Wait a minute and try again. If it keeps happening, the host in front of the Node service is limiting you."
+            "The streaming API is waking up or busy (HTTP 429). "
+            "Wait about a minute and try again."
         )
     try:
         data = res.json()
