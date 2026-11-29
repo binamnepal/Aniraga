@@ -67,8 +67,12 @@ def _get(path, timeout):
             last_error = exc
         # A sleeping free-tier service answers 502/503/504 (or times out) while it wakes up:
         # wait and retry instead of failing on the first try.
-        waking = last_error is not None or res.status_code in _WAKING
-        limited = res is not None and res.status_code == _RATE_LIMITED
+        # Only treat a reply as "still waking up" when it is not JSON: Render's wake page is
+        # HTML, while a provider that genuinely failed answers with a JSON error. Without this
+        # check every dead source burned the whole retry budget before the player moved on.
+        is_json = res is not None and "json" in (res.headers.get("Content-Type") or "").lower()
+        waking = last_error is not None or (res.status_code in _WAKING and not is_json)
+        limited = res is not None and res.status_code == _RATE_LIMITED and not is_json
         if (waking or limited) and attempt < len(_RETRY_DELAYS):
             delay = _RETRY_DELAYS[attempt]
             if limited:
