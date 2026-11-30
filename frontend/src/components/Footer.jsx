@@ -14,8 +14,7 @@ export default function Footer() {
           <Link to="/schedule">Schedule</Link>
         </nav>
         <p>
-          Aniraga does not store any files on its servers. All video is provided by third-party sources, and the
-          catalog comes from AniList.
+          All rights reserved. &copy; {new Date().getFullYear()}{" "}
         </p>
       </div>
     </footer>
