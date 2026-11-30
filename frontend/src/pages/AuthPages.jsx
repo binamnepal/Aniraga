@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
-import Logo from "../components/Logo";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { usePageTitle } from "../hooks/useAsync";
@@ -10,7 +9,7 @@ function Shell({ title, subtitle, children, footer }) {
   return (
     <div className="auth">
       <div className="auth-art">
-        <Logo />
+        <img className="auth-logo" src="/logo.png" width="260" height="260" alt="Aniraga - anime streaming, beyond borders" />
         <h2>Pick up exactly where you stopped.</h2>
         <ul>
           <li>Your progress follows you across devices</li>

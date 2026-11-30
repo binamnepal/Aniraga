@@ -85,6 +85,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .site-header.is-scrolled { background: rgba(18, 18, 28, 0.88); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .site-header-in { max-width: 1480px; margin: 0 auto; height: var(--header-h); padding: 0 24px; display: flex; align-items: center; gap: 18px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.logo img { border-radius: 9px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 95, 147, 0.35); }
+.auth-logo { display: block; width: min(260px, 70%); height: auto; margin: 0 auto 18px; border-radius: 24px; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav a, .nav .drop > button { padding: 8px 12px; border-radius: 999px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .nav a:hover, .nav .drop > button:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }

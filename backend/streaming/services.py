@@ -22,12 +22,12 @@ class ProviderError(APIException):
 # ReAnime was removed because it kept failing (502).
 # AnimeOnsen only serves DASH, which the web player does not play, so it is left out.
 PROVIDERS = {
-    "animegg": "AnimeGG",
     "anikoto": "AniKoto",
     "anizone": "AniZone",
     "aniwaves": "AniWaves",
     "animedunya": "AnimeDunya",
     "anineko": "AniNeko",
+    "animegg": "AnimeGG",
     "senshi": "Senshi",
     "anibd": "AniBD",
     "anidbapp": "AniDB",
@@ -126,7 +126,7 @@ def _as_int(value):
 
 # Sources that normally answer in a few seconds. Everything else is fetched in parallel
 # but never holds up the first response.
-FAST = ["animegg", "anikoto", "anizone", "aniwaves"]
+FAST = ["anikoto", "anizone", "aniwaves"]
 SLOW = [p for p in PROVIDERS if p not in FAST]
 FAST_TIMEOUT = 90   # a sleeping free-tier Node API needs ~50s just to wake up
 SLOW_TIMEOUT = 120
