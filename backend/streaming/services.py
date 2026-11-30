@@ -18,8 +18,8 @@ class ProviderError(APIException):
     default_code = "provider_error"
 
 
-# Order = which source we try first. MKissa can be slow (captcha retries) and ReAnime is
-# currently failing, so they go last.
+# Order = which source we try first. MKissa can be slow (captcha retries) so it goes last.
+# ReAnime was removed because it kept failing (502).
 # AnimeOnsen only serves DASH, which the web player does not play, so it is left out.
 PROVIDERS = {
     "anikoto": "AniKoto",
@@ -34,7 +34,6 @@ PROVIDERS = {
     "kaa": "KickAssAnime",
     "animenosub": "AnimeNoSub",
     "mkissa": "MKissa",
-    "reanime": "ReAnime",  # currently failing (502), so it goes last
 }
 META_KEYS = {"page", "type", "mappings", "_unknownProviders"}
 
@@ -127,7 +126,7 @@ def _as_int(value):
 
 # Sources that normally answer in a few seconds. Everything else is fetched in parallel
 # but never holds up the first response.
-FAST = ["reanime", "anizone", "aniwaves", "anikoto"]
+FAST = ["anikoto", "anizone", "aniwaves"]
 SLOW = [p for p in PROVIDERS if p not in FAST]
 FAST_TIMEOUT = 90   # a sleeping free-tier Node API needs ~50s just to wake up
 SLOW_TIMEOUT = 120
